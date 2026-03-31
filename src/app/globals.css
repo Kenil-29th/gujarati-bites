@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 36 50% 97%;
+    --foreground: 20 20% 15%;
+
+    --card: 36 40% 99%;
+    --card-foreground: 20 20% 15%;
+
+    --popover: 36 40% 99%;
+    --popover-foreground: 20 20% 15%;
+
+    --primary: 25 95% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 142 50% 42%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 36 30% 93%;
+    --muted-foreground: 20 10% 50%;
+
+    --accent: 42 90% 55%;
+    --accent-foreground: 20 20% 15%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 36 25% 88%;
+    --input: 36 25% 88%;
+    --ring: 25 95% 53%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 36 40% 96%;
+    --sidebar-foreground: 20 20% 15%;
+    --sidebar-primary: 25 95% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 36 30% 93%;
+    --sidebar-accent-foreground: 20 20% 15%;
+    --sidebar-border: 36 25% 88%;
+    --sidebar-ring: 25 95% 53%;
+
+    /* Custom tokens */
+    --saffron: 25 95% 53%;
+    --saffron-light: 30 90% 65%;
+    --saffron-dark: 20 90% 42%;
+    --fresh-green: 142 50% 42%;
+    --fresh-green-light: 142 45% 55%;
+    --cream: 36 50% 97%;
+    --warm-brown: 20 30% 30%;
+    --golden: 42 90% 55%;
+    --golden-light: 45 85% 70%;
+
+    --shadow-warm: 0 4px 20px -4px hsl(25 60% 50% / 0.15);
+    --shadow-card: 0 2px 12px -2px hsl(20 20% 15% / 0.08);
+    --shadow-elevated: 0 8px 30px -6px hsl(20 20% 15% / 0.12);
+
+    --gradient-saffron: linear-gradient(135deg, hsl(25 95% 53%), hsl(35 90% 58%));
+    --gradient-hero: linear-gradient(135deg, hsl(25 95% 53% / 0.9), hsl(20 90% 42% / 0.85));
+    --gradient-fresh: linear-gradient(135deg, hsl(142 50% 42%), hsl(142 45% 55%));
+  }
+
+  .dark {
+    --background: 20 20% 8%;
+    --foreground: 36 30% 93%;
+    --card: 20 18% 12%;
+    --card-foreground: 36 30% 93%;
+    --popover: 20 18% 12%;
+    --popover-foreground: 36 30% 93%;
+    --primary: 25 95% 53%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 142 50% 42%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 20 15% 18%;
+    --muted-foreground: 36 15% 60%;
+    --accent: 42 90% 55%;
+    --accent-foreground: 20 20% 10%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 20 15% 20%;
+    --input: 20 15% 20%;
+    --ring: 25 95% 53%;
+    --sidebar-background: 20 18% 10%;
+    --sidebar-foreground: 36 30% 93%;
+    --sidebar-primary: 25 95% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 20 15% 18%;
+    --sidebar-accent-foreground: 36 30% 93%;
+    --sidebar-border: 20 15% 20%;
+    --sidebar-ring: 25 95% 53%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer utilities {
+  .text-gradient-saffron {
+    background: var(--gradient-saffron);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .shadow-warm {
+    box-shadow: var(--shadow-warm);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .bg-gradient-saffron {
+    background: var(--gradient-saffron);
+  }
+
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .bg-gradient-fresh {
+    background: var(--gradient-fresh);
+  }
+}
