@@ -7,7 +7,7 @@ import Category from "@/models/Category";
 export async function GET() {
   try {
     await connectDB();
-    const categories = await Category.find({ isActive: true }).sort({ name: 1 });
+    const categories = await (Category.find as any)({ isActive: true }).sort({ name: 1 });
     return NextResponse.json({ categories });
   } catch {
     return NextResponse.json({ error: "Failed to fetch categories" }, { status: 500 });
@@ -26,7 +26,7 @@ export async function POST(req: Request) {
     await connectDB();
     const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
-    const existing = await Category.findOne({ slug });
+    const existing = await (Category.findOne as any)({ slug });
     if (existing) return NextResponse.json({ error: "Category already exists" }, { status: 409 });
 
     const category = await Category.create({ name, slug, icon: icon || "📦" });

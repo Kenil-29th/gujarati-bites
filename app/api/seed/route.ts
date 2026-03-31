@@ -27,7 +27,7 @@ export async function POST() {
 
     let catCount = 0;
     for (const cat of seedCategories) {
-      const exists = await Category.findOne({ slug: cat.slug });
+      const exists = await (Category.findOne as any)({ slug: cat.slug });
       if (!exists) {
         await Category.create(cat);
         catCount++;
@@ -36,7 +36,7 @@ export async function POST() {
 
     let weightCount = 0;
     for (const w of seedWeights) {
-      const exists = await Weight.findOne({ value: w.value });
+      const exists = await (Weight.findOne as any)({ value: w.value });
       if (!exists) {
         await Weight.create(w);
         weightCount++;

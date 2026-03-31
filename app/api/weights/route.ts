@@ -7,7 +7,7 @@ import Weight from "@/models/Weight";
 export async function GET() {
   try {
     await connectDB();
-    const weights = await Weight.find({ isActive: true }).sort({ sortOrder: 1 });
+    const weights = await (Weight.find as any)({ isActive: true }).sort({ sortOrder: 1 });
     return NextResponse.json({ weights });
   } catch {
     return NextResponse.json({ error: "Failed to fetch weights" }, { status: 500 });
@@ -24,7 +24,7 @@ export async function POST(req: Request) {
     if (!label || !value) return NextResponse.json({ error: "Label and value required" }, { status: 400 });
 
     await connectDB();
-    const existing = await Weight.findOne({ value });
+    const existing = await (Weight.findOne as any)({ value });
     if (existing) return NextResponse.json({ error: "Weight already exists" }, { status: 409 });
 
     const weight = await Weight.create({ label, value, sortOrder: sortOrder || 0 });

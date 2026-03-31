@@ -20,7 +20,7 @@ export async function POST(req: Request) {
 
     await connectDB();
 
-    const existingUser = await User.findOne({ email: email.toLowerCase() });
+    const existingUser = await (User.findOne as any)({ email: email.toLowerCase() });
     if (existingUser) {
       return NextResponse.json(
         { error: "An account with this email already exists" },
